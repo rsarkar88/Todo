@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - TODO</title>
+  <!-- Bootstrap CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    /* Body with subtle gradient background */
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e0f7fa, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Arial', sans-serif;
+    }
+
+    /* Card styling with subtle shadow and rounded corners */
+    .card-custom {
+      background: #f8f9fa;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      border-radius: 15px;
+      padding: 2rem;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    /* Header styling */
+    .card-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Title style */
+    .card-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #333;
+    }
+
+    /* Responsive form spacing */
+    @media (max-width: 500px) {
+      .card-custom {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card card-custom">
+    <div class="card-header">
+      <h2 class="card-title">Create an Account</h2>
+    </div>
+    <!-- Message Section -->
+    <div class="mb-3">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert {{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <!-- Signup Form Content -->
+    <form method="POST" action="{% url 'signup' %}">
+      {% csrf_token %}
+      
+      <!-- Username -->
+      <div class="mb-3">
+        <label for="id_username" class="form-label">Username</label>
+        <input type="text" class="form-control" id="id_username" name="username" required>
+      </div>
+      
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="id_email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="id_email" name="email" required>
+      </div>
+      
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="id_password1" class="form-label">Password</label>
+        <input type="password" class="form-control" id="id_password1" name="password1" required>
+      </div>
+      
+      <!-- Confirm Password -->
+      <div class="mb-3">
+        <label for="id_password2" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="id_password2" name="password2" required>
+      </div>
+      
+      <!-- Submit Button -->
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg">Sign Up</button>
+      </div>
+    </form>
+    <!-- Optional: Link to login page -->
+    <div class="text-center mt-3">
+      <small>Already have an account? <a href="{% url 'login' %}">Login here</a></small>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
